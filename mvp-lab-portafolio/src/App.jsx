@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import gsap from 'gsap';
+import FaultyTerminal from './components/FaultyTerminal';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Carrusel from './components/Carrusel';
@@ -9,11 +10,20 @@ import Portafolio from './components/Portafolio';
 import AntesDespues from './components/AntesDespues';
 import Servicios from './components/Servicios';
 import Proceso from './components/Proceso';
+import Precios from './components/Precios';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
 import Lightbox from './components/Lightbox';
+import NotFound from './components/NotFound';
+import Preloader from './components/Preloader';
 
 export default function App() {
+  const [cargando, setCargando] = useState(true);
+  const [is404, setIs404] = useState(() => {
+    const p = window.location.pathname;
+    return p === '/404' || (p !== '/' && p !== '' && !p.startsWith('/#'));
+  });
+
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     proyectos: [],
@@ -21,6 +31,18 @@ export default function App() {
   });
 
   useEffect(() => {
+    const checkPath = () => {
+      const p = window.location.pathname;
+      setIs404(p === '/404' || (p !== '/' && p !== '' && !p.startsWith('/#')));
+    };
+
+    window.addEventListener('popstate', checkPath);
+    return () => window.removeEventListener('popstate', checkPath);
+  }, []);
+
+  useEffect(() => {
+    if (is404) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       smoothWheel: true,
@@ -36,7 +58,7 @@ export default function App() {
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
-    // Desplazamiento suave para enlaces ancla (#portafolio, #servicios, etc.)
+    // Desplazamiento suave para enlaces ancla (#portafolio, #servicios, #precios, etc.)
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (anchor) {
@@ -59,7 +81,19 @@ export default function App() {
       lenis.destroy();
       delete window.lenis;
     };
-  }, []);
+  }, [is404]);
+
+  const irAInicio = () => {
+    window.history.pushState({}, '', '/');
+    setIs404(false);
+    window.scrollTo(0, 0);
+  };
+
+  const irA404 = () => {
+    window.history.pushState({}, '', '/404');
+    setIs404(true);
+    window.scrollTo(0, 0);
+  };
 
   const abrirLightbox = (proyectos, index = 0) => {
     setLightboxState({
@@ -81,22 +115,59 @@ export default function App() {
     abrirLightbox(
       [
         {
-          id: 'showreel',
-          categoriaNombre: 'Showreel Oficial',
-          titulo: 'MVP LAB — Producción Audiovisual & Publicidad',
+          id: 'showreel-1',
+          categoriaNombre: 'Reel Comercial I',
+          titulo: 'Parador F&V — Producción Audiovisual',
           descripcion:
-            'Resumen de nuestros mejores proyectos en video comercial, fotografía de producto y campañas para marcas y locales.',
-          videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
-          portada:
-            'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+            'Producción audiovisual comercial para Parador F&V: gastronomía, ambiente, eventos y experiencia ciclística.',
+          videoUrl: '/assets/VID_PARADERO_FYV.webm',
+          portada: '/assets/Flayer1.webp',
+        },
+        {
+          id: 'showreel-2',
+          categoriaNombre: 'Reel Comercial II',
+          titulo: 'Parador F&V — Segunda Edición',
+          descripcion:
+            'Reel promocional vertical diseñado para pauta digital e interacción en redes sociales.',
+          videoUrl: '/assets/Video_parador_fv.webm',
+          portada: '/assets/fachadav2.webp',
         },
       ],
       0
     );
   };
 
+  // Si estamos en la ruta 404, mostrar la vista NotFound inspirada en Dondre Green
+  if (is404) {
+    return <NotFound onGoHome={irAInicio} />;
+  }
+
   return (
     <>
+      {/* Pantalla de carga (Preloader) con logo animado y llenado vertical verde */}
+      {cargando && <Preloader onFinish={() => setCargando(false)} />}
+
+      {/* Fondo FaultyTerminal interactivo de React Bits (@react-bits/FaultyTerminal-JS-CSS) */}
+      <div className="terminal-bg-fixed" aria-hidden="true">
+        <FaultyTerminal
+          tint="#68CC03"
+          scale={1}
+          gridMul={[2, 1]}
+          digitSize={1.4}
+          timeScale={0.3}
+          scanlineIntensity={0.25}
+          glitchAmount={0.8}
+          flickerAmount={0.6}
+          noiseAmp={0.8}
+          mouseReact={true}
+          mouseStrength={0.35}
+          mouseGlow={0.6}
+          brightness={0.85}
+          vignette={0.45}
+          curvature={0.15}
+        />
+      </div>
+
       <Header />
       <main>
         <Hero onOpenReel={abrirShowreel} />
@@ -105,9 +176,10 @@ export default function App() {
         <AntesDespues />
         <Servicios />
         <Proceso />
+        <Precios />
         <Contacto />
       </main>
-      <Footer />
+      <Footer onNavigate404={irA404} />
       <Lightbox
         isOpen={lightboxState.isOpen}
         proyectos={lightboxState.proyectos}

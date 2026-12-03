@@ -46,6 +46,8 @@ export default function Lightbox({ isOpen, proyectos, currentIndex, onClose, onN
 
   if (!isOpen || !proyectoActual) return null;
 
+  const esVideoLocal = (url) => /\.(webm|mp4|ogg|mov)(\?.*)?$/i.test(url || '');
+
   return (
     <div
       className="lightbox-overlay"
@@ -91,14 +93,26 @@ export default function Lightbox({ isOpen, proyectos, currentIndex, onClose, onN
       <div className="lightbox-content-wrapper">
         <div className="lightbox-media-container">
           {proyectoActual.videoUrl ? (
-            <div className="lightbox-video-frame">
-              <iframe
+            esVideoLocal(proyectoActual.videoUrl) ? (
+              <video
+                key={proyectoActual.videoUrl}
                 src={proyectoActual.videoUrl}
-                title={proyectoActual.titulo}
-                allowFullScreen
-                allow="autoplay; encrypted-media; picture-in-picture"
+                poster={proyectoActual.portada || undefined}
+                controls
+                autoPlay
+                playsInline
+                className="lightbox-video-player"
               />
-            </div>
+            ) : (
+              <div className="lightbox-video-frame">
+                <iframe
+                  src={proyectoActual.videoUrl}
+                  title={proyectoActual.titulo}
+                  allowFullScreen
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                />
+              </div>
+            )
           ) : (
             <img
               src={proyectoActual.portada}
