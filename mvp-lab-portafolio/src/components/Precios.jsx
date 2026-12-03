@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import JellyRadio from './JellyRadio';
+import { FilmIcon, CameraIcon } from './Icons';
 
 const PLANES_COMBO = [
   {
@@ -104,8 +105,8 @@ const PLANES_FOTO = [
 ];
 
 const OPCIONES_FILTRO = [
-  { value: 'completo', label: '🎬 Completo (Foto + Video)' },
-  { value: 'solo-foto', label: '📸 Solo Fotos' },
+  { value: 'completo', label: 'Completo (Foto + Video)', icon: <FilmIcon size={16} /> },
+  { value: 'solo-foto', label: 'Solo Fotos', icon: <CameraIcon size={16} /> },
 ];
 
 export default function Precios() {

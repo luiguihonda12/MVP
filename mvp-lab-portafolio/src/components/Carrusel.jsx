@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import carruselData from '../data/carrusel.json';
+import LazyVideo from './LazyVideo';
 
 export default function Carrusel() {
   const [indiceSlide, setIndiceSlide] = useState(0);
@@ -85,14 +86,10 @@ export default function Carrusel() {
                   />
                 )}
                 {slide.video ? (
-                  <video
+                  <LazyVideo
                     src={slide.video}
                     poster={slide.imagen || undefined}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
+                    isActive={i === indiceSlide}
                     className="carrusel-media-contain"
                   />
                 ) : (

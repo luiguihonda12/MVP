@@ -1,8 +1,10 @@
+import { BulbIcon, FilmIcon, RocketIcon } from './Icons';
+
 export default function Proceso() {
   const pasos = [
     {
       numero: '01',
-      icono: '💡',
+      icono: <BulbIcon size={24} />,
       titulo: 'Nos cuentas tu idea',
       descripcion:
         'Hablamos por WhatsApp o videollamada. Definimos tus objetivos, el público de tu marca y el estilo visual que necesitas sin rodeos ni cotizaciones lentas.',
@@ -10,7 +12,7 @@ export default function Proceso() {
     },
     {
       numero: '02',
-      icono: '🎬',
+      icono: <FilmIcon size={24} />,
       titulo: 'Producimos y editamos',
       descripcion:
         'Nos encargamos de todo el rodaje, iluminación cinematográfica, dirección en locación, edición dinámica, colorización y diseño sonoro profesional.',
@@ -18,7 +20,7 @@ export default function Proceso() {
     },
     {
       numero: '03',
-      icono: '🚀',
+      icono: <RocketIcon size={24} />,
       titulo: 'Recibes material listo para vender',
       descripcion:
         'Te entregamos las piezas en alta definición optimizadas para Reels, TikTok, Web o Pauta publicitaria, diseñadas para captar clientes y generar conversión.',

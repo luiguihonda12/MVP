@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import JellyRadio from './JellyRadio';
+import LazyVideo from './LazyVideo';
 import proyectosData from '../data/proyectos.json';
 
 const PESTANAS = [
@@ -99,14 +100,9 @@ export default function Portafolio({ onOpenLightbox }) {
             >
               <div className="masonry-card">
                 {/\.(webm|mp4|ogg|mov)(\?.*)?$/i.test(proyecto.videoUrl || '') ? (
-                  <video
+                  <LazyVideo
                     src={proyecto.videoUrl}
                     poster={proyecto.portada || undefined}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
                     className="masonry-imagen"
                   />
                 ) : (

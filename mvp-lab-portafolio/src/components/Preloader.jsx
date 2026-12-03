@@ -6,9 +6,10 @@ export default function Preloader({ onFinish }) {
   const [ocultando, setOcultando] = useState(false);
 
   useEffect(() => {
-    // Incremento suave del porcentaje de carga (0% a 100%)
     const inicio = Date.now();
-    const duracion = 1800; // 1.8 segundos de carga visual elegante
+    const duracion = 1200;
+    let t1;
+    let t2;
 
     const intervalo = setInterval(() => {
       const transcurrido = Date.now() - inicio;
@@ -17,28 +18,31 @@ export default function Preloader({ onFinish }) {
 
       if (pct >= 100) {
         clearInterval(intervalo);
-        // Pequeña pausa al 100% para apreciar el logo lleno, luego fade-out
-        setTimeout(() => {
+        t1 = setTimeout(() => {
           setOcultando(true);
-          setTimeout(() => {
+          t2 = setTimeout(() => {
             if (onFinish) onFinish();
-          }, 600); // Duración de la animación de fade-out
-        }, 300);
+          }, 450);
+        }, 180);
       }
     }, 20);
 
-    return () => clearInterval(intervalo);
+    return () => {
+      clearInterval(intervalo);
+      if (t1) clearTimeout(t1);
+      if (t2) clearTimeout(t2);
+    };
   }, [onFinish]);
 
   return (
-    <div className={`preloader-overlay ${ocultando ? 'preloader-fade-out' : ''}`}>
+    <div
+      className={`preloader-overlay ${ocultando ? 'preloader-fade-out' : ''}`}
+      aria-hidden="true"
+    >
       <div className="preloader-content">
         {/* CONTENEDOR DEL LOGO ÚNICO CON SILUETA Y LLENADO VERTICAL */}
         <div className="preloader-logo-wrapper">
-          {/* 1. Silueta / Contorno tenue de fondo */}
           <div className="preloader-logo-silhouette" />
-
-          {/* 2. Capa verde neón que se revela de abajo a arriba según el progreso */}
           <div
             className="preloader-logo-fill"
             style={{
@@ -46,8 +50,6 @@ export default function Preloader({ onFinish }) {
               WebkitClipPath: `inset(${100 - progreso}% 0 0 0)`,
             }}
           />
-
-          {/* Glow o resplandor neón pulsante */}
           <div
             className="preloader-logo-glow"
             style={{ opacity: Math.max(0.15, progreso / 100) }}
