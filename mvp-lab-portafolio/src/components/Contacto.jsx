@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import SpecularButton from './SpecularButton';
+import { MapPinIcon, InstagramIcon, ClockIcon } from './Icons';
 
 export default function Contacto() {
   const [formData, setFormData] = useState({
@@ -9,27 +10,10 @@ export default function Contacto() {
   });
 
   const [enviado, setEnviado] = useState(false);
-  const [cargando, setCargando] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setCargando(true);
-
-    // Simulación de envío de formulario
-    setTimeout(() => {
-      setCargando(false);
-      setEnviado(true);
-    }, 600);
-  };
-
-  const resetForm = () => {
-    setFormData({ nombre: '', email: '', mensaje: '' });
-    setEnviado(false);
   };
 
   // URL con mensaje personalizado para WhatsApp
@@ -38,6 +22,18 @@ export default function Contacto() {
       formData.email ? ` (${formData.email})` : ''
     }. ${formData.mensaje.trim() ? `Mensaje: ${formData.mensaje}` : 'Me gustaría cotizar un proyecto.'}`
   );
+  const whatsappUrl = `https://wa.me/+573208362283?text=${mensajeWhatsApp}`;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setEnviado(true);
+  };
+
+  const resetForm = () => {
+    setFormData({ nombre: '', email: '', mensaje: '' });
+    setEnviado(false);
+  };
 
   return (
     <section id="contacto" className="seccion-contacto">
@@ -99,7 +95,7 @@ export default function Contacto() {
 
             <div className="contacto-datos-lista">
               <div className="contacto-dato-item">
-                <span className="dato-icono">📍</span>
+                <span className="dato-icono"><MapPinIcon size={20} /></span>
                 <div>
                   <strong>Ubicación</strong>
                   <p>Chía, Cundinamarca, Colombia</p>
@@ -107,15 +103,24 @@ export default function Contacto() {
               </div>
 
               <div className="contacto-dato-item">
-                <span className="dato-icono">✉️</span>
+                <span className="dato-icono"><InstagramIcon size={20} /></span>
                 <div>
-                  <strong>Correo Electrónico</strong>
-                  <p>prueba@mvp.com</p>
+                  <strong>Instagram Oficial</strong>
+                  <p>
+                    <a
+                      href="https://www.instagram.com/mvp_lab_/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: 'inherit', textDecoration: 'none' }}
+                    >
+                      @mvp_lab_
+                    </a>
+                  </p>
                 </div>
               </div>
 
               <div className="contacto-dato-item">
-                <span className="dato-icono">⏱️</span>
+                <span className="dato-icono"><ClockIcon size={20} /></span>
                 <div>
                   <strong>Tiempo de Respuesta</strong>
                   <p>Menos de 24 horas hábiles</p>
@@ -129,19 +134,19 @@ export default function Contacto() {
             {enviado ? (
               <div className="contacto-exito-box">
                 <div className="exito-icono">✓</div>
-                <h3>¡Mensaje enviado con éxito!</h3>
+                <h3>¡Solicitud lista para enviar!</h3>
                 <p>
-                  Gracias por escribirnos, <strong>{formData.nombre}</strong>. Revisaremos tu solicitud y te contactaremos en {formData.email}.
+                  Gracias, <strong>{formData.nombre}</strong>. Abrimos WhatsApp con tu mensaje redactado para atenderte de inmediato.
                 </p>
 
                 <div className="exito-acciones">
                   <a
-                    href={`https://wa.me/+573208362283?text=${mensajeWhatsApp}`}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-whatsapp-secundario"
                   >
-                    Enviar copia a WhatsApp
+                    Abrir en WhatsApp
                   </a>
                   <button type="button" className="btn-secundario" onClick={resetForm}>
                     Enviar otro mensaje
@@ -194,8 +199,8 @@ export default function Contacto() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn-primario btn-submit" disabled={cargando}>
-                  {cargando ? 'Enviando...' : 'Enviar mensaje'}
+                <button type="submit" className="btn-primario btn-submit">
+                  Enviar por WhatsApp
                 </button>
               </form>
             )}

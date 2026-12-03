@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { FilmIcon, CameraIcon, MegaphoneIcon } from './Icons';
 
 const SERVICIOS = [
   {
     id: 'video',
-    icono: '🎬',
+    icono: <FilmIcon size={28} />,
     titulo: 'Video Comercial & Reels',
     subtitulo: 'Producción Audiovisual',
     descripcion:
@@ -16,7 +17,7 @@ const SERVICIOS = [
   },
   {
     id: 'fotografia',
-    icono: '📸',
+    icono: <CameraIcon size={28} />,
     titulo: 'Fotografía Profesional',
     subtitulo: 'Imagen de Producto y Marca',
     descripcion:
@@ -28,7 +29,7 @@ const SERVICIOS = [
   },
   {
     id: 'publicidad',
-    icono: '🚀',
+    icono: <MegaphoneIcon size={28} />,
     titulo: 'Creación de Publicidad',
     subtitulo: 'Estrategia y Conversión',
     descripcion:

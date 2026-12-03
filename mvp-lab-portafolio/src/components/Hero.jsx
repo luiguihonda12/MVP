@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import SpecularButton from './SpecularButton';
+import LazyVideo from './LazyVideo';
 
 export default function Hero({ onOpenReel }) {
   const heroRef = useRef(null);
@@ -82,6 +83,7 @@ export default function Hero({ onOpenReel }) {
         onClick={onOpenReel}
         role="button"
         tabIndex={0}
+        aria-label="Reproducir Showreel MVP LAB"
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -89,21 +91,18 @@ export default function Hero({ onOpenReel }) {
           }
         }}
       >
-        <video
+        <LazyVideo
           className="showreel-media"
-          autoPlay
-          muted
-          loop
-          playsInline
+          src="/assets/VID_PARADERO_FYV.webm"
+          type="video/webm"
           poster="/assets/Flayer1.webp"
-        >
-          <source src="/assets/VID_PARADERO_FYV.webm" type="video/webm" />
-        </video>
+          preload="metadata"
+        />
 
         <div className="showreel-overlay">
-          <button className="play-btn" aria-label="Reproducir Showreel" type="button">
+          <span className="play-btn" aria-hidden="true">
             <span>&#9654;</span>
-          </button>
+          </span>
           <span className="showreel-texto">Ver Reel Comercial MVP LAB</span>
         </div>
       </div>

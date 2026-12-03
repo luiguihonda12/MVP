@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import gsap from 'gsap';
-import FaultyTerminal from './components/FaultyTerminal';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Carrusel from './components/Carrusel';
@@ -13,12 +12,23 @@ import Proceso from './components/Proceso';
 import Precios from './components/Precios';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
-import Lightbox from './components/Lightbox';
-import NotFound from './components/NotFound';
 import Preloader from './components/Preloader';
 
+const FaultyTerminal = lazy(() => import('./components/FaultyTerminal'));
+const Lightbox = lazy(() => import('./components/Lightbox'));
+const NotFound = lazy(() => import('./components/NotFound'));
+
 export default function App() {
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(() => {
+    try {
+      const yaMostrado = sessionStorage.getItem('mvp_preloader_shown') === '1';
+      const reduceMotion =
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      return !yaMostrado && !reduceMotion;
+    } catch {
+      return true;
+    }
+  });
   const [is404, setIs404] = useState(() => {
     const p = window.location.pathname;
     return p === '/404' || (p !== '/' && p !== '' && !p.startsWith('/#'));
@@ -137,35 +147,50 @@ export default function App() {
     );
   };
 
+  const finalizarCarga = () => {
+    try {
+      sessionStorage.setItem('mvp_preloader_shown', '1');
+    } catch {
+      // Ignorar si sessionStorage no está disponible
+    }
+    setCargando(false);
+  };
+
   // Si estamos en la ruta 404, mostrar la vista NotFound inspirada en Dondre Green
   if (is404) {
-    return <NotFound onGoHome={irAInicio} />;
+    return (
+      <Suspense fallback={null}>
+        <NotFound onGoHome={irAInicio} />
+      </Suspense>
+    );
   }
 
   return (
     <>
       {/* Pantalla de carga (Preloader) con logo animado y llenado vertical verde */}
-      {cargando && <Preloader onFinish={() => setCargando(false)} />}
+      {cargando && <Preloader onFinish={finalizarCarga} />}
 
       {/* Fondo FaultyTerminal interactivo de React Bits (@react-bits/FaultyTerminal-JS-CSS) */}
       <div className="terminal-bg-fixed" aria-hidden="true">
-        <FaultyTerminal
-          tint="#68CC03"
-          scale={1}
-          gridMul={[2, 1]}
-          digitSize={1.4}
-          timeScale={0.3}
-          scanlineIntensity={0.25}
-          glitchAmount={0.8}
-          flickerAmount={0.6}
-          noiseAmp={0.8}
-          mouseReact={true}
-          mouseStrength={0.35}
-          mouseGlow={0.6}
-          brightness={0.85}
-          vignette={0.45}
-          curvature={0.15}
-        />
+        <Suspense fallback={null}>
+          <FaultyTerminal
+            tint="#68CC03"
+            scale={1}
+            gridMul={[2, 1]}
+            digitSize={1.4}
+            timeScale={0.3}
+            scanlineIntensity={0.25}
+            glitchAmount={0.8}
+            flickerAmount={0.6}
+            noiseAmp={0.8}
+            mouseReact={true}
+            mouseStrength={0.35}
+            mouseGlow={0.6}
+            brightness={0.85}
+            vignette={0.45}
+            curvature={0.15}
+          />
+        </Suspense>
       </div>
 
       <Header />
@@ -179,14 +204,16 @@ export default function App() {
         <Precios />
         <Contacto />
       </main>
-      <Footer onNavigate404={irA404} />
-      <Lightbox
-        isOpen={lightboxState.isOpen}
-        proyectos={lightboxState.proyectos}
-        currentIndex={lightboxState.currentIndex}
-        onClose={cerrarLightbox}
-        onNavigate={navegarLightbox}
-      />
+      <Footer />
+      <Suspense fallback={null}>
+        <Lightbox
+          isOpen={lightboxState.isOpen}
+          proyectos={lightboxState.proyectos}
+          currentIndex={lightboxState.currentIndex}
+          onClose={cerrarLightbox}
+          onNavigate={navegarLightbox}
+        />
+      </Suspense>
     </>
   );
 }
