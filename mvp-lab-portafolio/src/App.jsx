@@ -115,14 +115,22 @@ export default function App() {
     abrirLightbox(
       [
         {
-          id: 'showreel',
-          categoriaNombre: 'Showreel Oficial',
-          titulo: 'MVP LAB — Producción Audiovisual & Publicidad',
+          id: 'showreel-1',
+          categoriaNombre: 'Reel Comercial I',
+          titulo: 'Parador F&V — Producción Audiovisual',
           descripcion:
-            'Resumen de nuestros mejores proyectos en video comercial, fotografía de producto y campañas para marcas y locales.',
-          videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
-          portada:
-            'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+            'Producción audiovisual comercial para Parador F&V: gastronomía, ambiente, eventos y experiencia ciclística.',
+          videoUrl: '/assets/VID_PARADERO_FYV.webm',
+          portada: '/assets/Flayer1.webp',
+        },
+        {
+          id: 'showreel-2',
+          categoriaNombre: 'Reel Comercial II',
+          titulo: 'Parador F&V — Segunda Edición',
+          descripcion:
+            'Reel promocional vertical diseñado para pauta digital e interacción en redes sociales.',
+          videoUrl: '/assets/Video_parador_fv.webm',
+          portada: '/assets/fachadav2.webp',
         },
       ],
       0

@@ -2,37 +2,34 @@ import { useState, useRef, useCallback } from 'react';
 
 const ESCENAS = [
   {
-    id: 'cine',
-    titulo: 'Color Grading Cinematográfico',
-    tipo: 'Video Comercial',
-    descripcion:
-      'Del perfil plano desaturado (Log/RAW) de cámara de cine a una atmósfera cinematográfica con tonos de piel vivos y contraste profesional.',
-    imagen:
-      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80',
-    antesLabel: 'RAW / Perfil Plano (Sin etalonar)',
-    despuesLabel: 'Etalonado Oficial MVP LAB',
-  },
-  {
     id: 'gastronomia',
     titulo: 'Fotografía Gastronómica',
     tipo: 'Restaurantes & Locales',
     descripcion:
-      'Realce de texturas, jugosidad y apetitosidad en alimentos, eliminando luces amarillentas y logrando fidelidad cromática para menú digital.',
-    imagen:
-      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+      'Realce de texturas, jugosidad y apetitosidad en desayunos y platos, eliminando tonos apagados y logrando fidelidad cromática para carta digital.',
+    imagen: '/assets/desayunov2.webp',
     antesLabel: 'Foto Cruda de Cámara',
     despuesLabel: 'Retoque & Revelado Gourmet',
   },
   {
-    id: 'producto',
-    titulo: 'Publicidad de Producto & Bebidas',
-    tipo: 'Marcas & E-commerce',
+    id: 'exterior',
+    titulo: 'Color Grading de Locación',
+    tipo: 'Exteriores & Paradores',
     descripcion:
-      'Control preciso de reflejos, micro-detalles y balance de blancos de estudio para catálogos y campañas de alto impacto.',
-    imagen:
-      'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80',
+      'Del perfil plano desaturado (Log/RAW) a cielos vibrantes, verdes naturales y contraste equilibrado en fotografía y video exterior.',
+    imagen: '/assets/fachadav2.webp',
+    antesLabel: 'RAW / Perfil Plano (Sin etalonar)',
+    despuesLabel: 'Etalonado Oficial MVP LAB',
+  },
+  {
+    id: 'producto',
+    titulo: 'Eventos & Detalle de Producto',
+    tipo: 'Celebraciones & Marcas',
+    descripcion:
+      'Control preciso de iluminación, blancos limpios y saturación natural para resaltar decoración, repostería y momentos especiales.',
+    imagen: '/assets/Tortav2.webp',
     antesLabel: 'Iluminación Ambiente',
-    despuesLabel: 'Iluminación de Estudio & Post',
+    despuesLabel: 'Colorización & Post MVP LAB',
   },
 ];
 
@@ -106,6 +103,15 @@ export default function AntesDespues() {
             role="region"
             aria-label="Comparador interactivo de antes y después"
           >
+            {/* FONDO DIFUMINADO PARA ENMARCAR FOTOGRAFÍAS VERTICALES */}
+            <img
+              src={escena.imagen}
+              alt=""
+              aria-hidden="true"
+              className="comparador-bg-blur"
+              draggable={false}
+            />
+
             {/* CAPA DESPUÉS (FONDO COMPLETO - CON COLOR GRADING) */}
             <div className="comparador-capa capa-despues">
               <img
@@ -119,10 +125,10 @@ export default function AntesDespues() {
               </span>
             </div>
 
-            {/* CAPA ANTES (RECORTADA POR EL DESLIZADOR - PLANO/RAW) */}
+            {/* CAPA ANTES (RECORTADA POR EL DESLIZADOR CON CLIP-PATH - PLANO/RAW) */}
             <div
               className="comparador-capa capa-antes"
-              style={{ width: `${posicion}%` }}
+              style={{ clipPath: `inset(0 ${100 - posicion}% 0 0)` }}
             >
               <img
                 src={escena.imagen}

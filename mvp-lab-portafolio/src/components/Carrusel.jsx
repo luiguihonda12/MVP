@@ -74,7 +74,35 @@ export default function Carrusel() {
           >
             {carruselData.map((slide, i) => (
               <div className="carrusel-slide" key={i}>
-                <img src={slide.imagen} alt={slide.titulo} loading="lazy" />
+                {/* Fondo difuminado para enmarcar flyers o videos verticales sin recortarlos */}
+                {slide.imagen && (
+                  <img
+                    src={slide.imagen}
+                    alt=""
+                    aria-hidden="true"
+                    className="carrusel-bg-blur"
+                    loading="lazy"
+                  />
+                )}
+                {slide.video ? (
+                  <video
+                    src={slide.video}
+                    poster={slide.imagen || undefined}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="carrusel-media-contain"
+                  />
+                ) : (
+                  <img
+                    src={slide.imagen}
+                    alt={slide.titulo}
+                    loading="lazy"
+                    className="carrusel-media-contain"
+                  />
+                )}
                 <div className="carrusel-caption">
                   <h3>{slide.titulo}</h3>
                   <p>{slide.detalle}</p>

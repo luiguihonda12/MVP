@@ -1,122 +1,92 @@
 [
   {
     "id": 1,
-    "titulo": "Sesión Gastronómica — Hamburguesas & Parrilla Brasa",
-    "categoria": "producto",
-    "categoriaNombre": "Producto",
-    "portada": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+    "titulo": "Reel Comercial — Parador F&V (Edición I)",
+    "categoria": "reels",
+    "categoriaNombre": "Contenido para Redes / Reels",
+    "portada": "/assets/Flayer1.webp",
     "aspectRatio": "vertical",
-    "videoUrl": "",
-    "descripcion": "Fotografía gastronómica en alta definición, iluminación de estudio en mesa y tomas de detalle para carta y menú digital."
+    "videoUrl": "/assets/VID_PARADERO_FYV.webm",
+    "descripcion": "Video comercial en formato vertical 9:16 para Parador F&V destacando gastronomía, ambiente campestre, eventos y parada ciclística."
   },
   {
     "id": 2,
-    "titulo": "Aftermovie Oficial — Festival Neon Beats",
-    "categoria": "eventos",
-    "categoriaNombre": "Eventos y Fiestas",
-    "portada": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80",
-    "aspectRatio": "horizontal",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Grabación multicámara 4K, tomas con estabilizador y edición rítmica con efectos visuales y pirotecnia."
+    "titulo": "Fotografía Gastronómica — Desayunos Tradicionales",
+    "categoria": "producto",
+    "categoriaNombre": "Producto",
+    "portada": "/assets/desayunov2.webp",
+    "aspectRatio": "cuadrado",
+    "videoUrl": "",
+    "descripcion": "Fotografía cenital limpia para menú digital y redes sociales: caldo de costilla, huevos, arepa y jugo natural con iluminación uniforme."
   },
   {
     "id": 3,
-    "titulo": "Reels Virales — Tendencia Streetwear & Moda",
-    "categoria": "reels",
-    "categoriaNombre": "Contenido para Redes / Reels",
-    "portada": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+    "titulo": "Cobertura de Evento — Recepción & Bautizo F&V",
+    "categoria": "eventos",
+    "categoriaNombre": "Eventos y Fiestas",
+    "portada": "/assets/fiestav2.webp",
     "aspectRatio": "vertical",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Pack de 6 Reels en formato vertical 9:16 con transiciones rápidas y sincronización musical para Instagram y TikTok."
+    "videoUrl": "",
+    "descripcion": "Registro fotográfico de montaje, decoración temática con globos, mesas vestidas e iluminación para eventos sociales y familiares."
   },
   {
     "id": 4,
-    "titulo": "Lanzamiento Comercial — Café Origen Artesanal",
-    "categoria": "producto",
-    "categoriaNombre": "Producto",
-    "portada": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "cuadrado",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Spot publicitario cinematográfico y sesión de producto con texturas naturales para e-commerce."
+    "titulo": "Reel Promocional — Parador F&V (Edición II)",
+    "categoria": "reels",
+    "categoriaNombre": "Contenido para Redes / Reels",
+    "portada": "/assets/fachadav2.webp",
+    "aspectRatio": "vertical",
+    "videoUrl": "/assets/Video_parador_fv.webm",
+    "descripcion": "Segunda pieza en formato vertical 9:16 diseñada para pauta en Instagram Reels y TikTok mostrando la experiencia en el parador."
   },
   {
     "id": 5,
-    "titulo": "Fiesta Aniversario Exclusiva — Rooftop 93",
-    "categoria": "eventos",
-    "categoriaNombre": "Eventos y Fiestas",
-    "portada": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
-    "aspectRatio": "horizontal",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Cobertura audiovisual completa de fiesta nocturna, retratos de asistentes, DJ set y momentos clave."
+    "titulo": "Fotografía de Detalle — Torta & Mesa Dulce",
+    "categoria": "producto",
+    "categoriaNombre": "Producto",
+    "portada": "/assets/Tortav2.webp",
+    "aspectRatio": "vertical",
+    "videoUrl": "",
+    "descripcion": "Fotografía de producto y repostería para celebraciones especiales, resaltando texturas, flores naturales y detalles personalizados."
   },
   {
     "id": 6,
-    "titulo": "Serie de Reels de Cocina — Emplatados Gourmet",
-    "categoria": "reels",
-    "categoriaNombre": "Contenido para Redes / Reels",
-    "portada": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "vertical",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Videos cortos en primer plano (macro) mostrando la preparación de platos exclusivos para aumentar interacción en redes."
+    "titulo": "Locación & Parador Campestre — Vereda Tiquiza",
+    "categoria": "eventos",
+    "categoriaNombre": "Eventos y Fiestas",
+    "portada": "/assets/fachadav2.webp",
+    "aspectRatio": "cuadrado",
+    "videoUrl": "",
+    "descripcion": "Captura exterior de fachada, entorno montañoso y zonas abiertas del Parador Las Comidas de Pacho en Chía."
   },
   {
     "id": 7,
-    "titulo": "Coctelería & Bodegón — Black Velvet Bar",
+    "titulo": "Fotografía Comercial — Parador Ciclístico & Taller",
     "categoria": "producto",
     "categoriaNombre": "Producto",
-    "portada": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "cuadrado",
+    "portada": "/assets/cartelv2.webp",
+    "aspectRatio": "vertical",
     "videoUrl": "",
-    "descripcion": "Fotografía editorial de mixología, cristalería y ambientación nocturna para pauta en redes y prensa."
+    "descripcion": "Fotografía de señalización e identidad del taller y lavado de bicicletas para campañas enfocadas en ciclistas y rodadas."
   },
   {
     "id": 8,
-    "titulo": "Gala Empresarial Anual & Premiación",
-    "categoria": "eventos",
-    "categoriaNombre": "Eventos y Fiestas",
-    "portada": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
-    "aspectRatio": "horizontal",
+    "titulo": "Flyer Publicitario — Parador Las Comidas de Pacho",
+    "categoria": "reels",
+    "categoriaNombre": "Contenido para Redes / Reels",
+    "portada": "/assets/Flayer1.webp",
+    "aspectRatio": "vertical",
     "videoUrl": "",
-    "descripcion": "Registro fotográfico profesional y video resumen para marcas corporativas en centro de convenciones."
+    "descripcion": "Diseño publicitario y composición visual para difusión digital con fotografía gastronómica real y servicios para ciclistas."
   },
   {
     "id": 9,
-    "titulo": "Reels Workout & Energía — FitZone Academy",
-    "categoria": "reels",
-    "categoriaNombre": "Contenido para Redes / Reels",
-    "portada": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "vertical",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Campaña de videos en formato vertical con tomas de alta velocidad y edición impactante para captación de socios."
-  },
-  {
-    "id": 10,
-    "titulo": "Boda Cinematográfica — Hacienda San Rafael",
+    "titulo": "Campaña Gráfica — F&V Eventos y Recepciones",
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
-    "portada": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+    "portada": "/assets/flayer2.webp",
     "aspectRatio": "vertical",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Película nupcial con estilo documental, tomas aéreas con dron y sesión de retratos al atardecer."
-  },
-  {
-    "id": 11,
-    "titulo": "Packaging & Botellas — Cervecería Artesanal",
-    "categoria": "producto",
-    "categoriaNombre": "Producto",
-    "portada": "https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "cuadrado",
     "videoUrl": "",
-    "descripcion": "Fotografía de catálogo con iluminación de contraste, gotas de condensación y fondo oscuro publicitario."
-  },
-  {
-    "id": 12,
-    "titulo": "Micro-videos de Producto — Sneakers Limitadas",
-    "categoria": "reels",
-    "categoriaNombre": "Contenido para Redes / Reels",
-    "portada": "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
-    "aspectRatio": "vertical",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1",
-    "descripcion": "Reels de unboxing y tomas 360 en plataforma giratoria con iluminación RGB."
+    "descripcion": "Pieza gráfica promocional para reservas de eventos sociales, bautizos, desayunos y recepciones en Vereda Tiquiza."
   }
 ]

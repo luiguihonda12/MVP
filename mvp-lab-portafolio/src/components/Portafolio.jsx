@@ -98,12 +98,25 @@ export default function Portafolio({ onOpenLightbox }) {
               aria-label={`Ver proyecto: ${proyecto.titulo}`}
             >
               <div className="masonry-card">
-                <img
-                  src={proyecto.portada}
-                  alt={proyecto.titulo}
-                  loading="lazy"
-                  className="masonry-imagen"
-                />
+                {/\.(webm|mp4|ogg|mov)(\?.*)?$/i.test(proyecto.videoUrl || '') ? (
+                  <video
+                    src={proyecto.videoUrl}
+                    poster={proyecto.portada || undefined}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="masonry-imagen"
+                  />
+                ) : (
+                  <img
+                    src={proyecto.portada}
+                    alt={proyecto.titulo}
+                    loading="lazy"
+                    className="masonry-imagen"
+                  />
+                )}
 
                 {/* Badge flotante de Video en miniatura */}
                 {proyecto.videoUrl && (

@@ -49,12 +49,23 @@ export default function Modal({ proyecto, onClose }) {
 
         <div className="modal-media" id="modal-media">
           {proyecto.videoUrl ? (
-            <iframe
-              src={proyecto.videoUrl}
-              title={proyecto.titulo}
-              allowFullScreen
-              allow="autoplay; encrypted-media"
-            />
+            /\.(webm|mp4|ogg|mov)(\?.*)?$/i.test(proyecto.videoUrl) ? (
+              <video
+                src={proyecto.videoUrl}
+                poster={proyecto.portada || undefined}
+                controls
+                autoPlay
+                playsInline
+                style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#000' }}
+              />
+            ) : (
+              <iframe
+                src={proyecto.videoUrl}
+                title={proyecto.titulo}
+                allowFullScreen
+                allow="autoplay; encrypted-media"
+              />
+            )
           ) : (
             <img src={proyecto.portada} alt={proyecto.titulo} />
           )}

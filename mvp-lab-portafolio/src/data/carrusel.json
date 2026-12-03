@@ -1,17 +1,39 @@
 [
   {
-    "imagen": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80",
-    "titulo": "Producción Audiovisual — MVP LAB",
-    "detalle": "Rodaje comercial y dirección de fotografía."
+    "imagen": "/assets/Flayer1.webp",
+    "video": "/assets/VID_PARADERO_FYV.webm",
+    "titulo": "Reel Comercial — Parador F&V (Edición I)",
+    "detalle": "Producción audiovisual dinámica para gastronomía, eventos y parada ciclística."
   },
   {
-    "imagen": "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80",
-    "titulo": "Fotografía de Producto & Marca",
-    "detalle": "Iluminación de estudio y contenido publicitario."
+    "imagen": "/assets/fachadav2.webp",
+    "video": "/assets/Video_parador_fv.webm",
+    "titulo": "Reel Promocional — Parador F&V (Edición II)",
+    "detalle": "Cobertura vertical para redes sociales destacando ambiente, platos y servicio."
   },
   {
-    "imagen": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
-    "titulo": "Edición y Postproducción",
-    "detalle": "Colorización y piezas dinámicas para redes."
+    "imagen": "/assets/desayunov2.webp",
+    "titulo": "Fotografía Gastronómica — Desayunos F&V",
+    "detalle": "Composición cenital limpia con iluminación uniforme para carta digital."
+  },
+  {
+    "imagen": "/assets/fiestav2.webp",
+    "titulo": "Eventos y Recepciones — Montaje Social",
+    "detalle": "Cobertura de decoración, ambientación y espacios para celebraciones."
+  },
+  {
+    "imagen": "/assets/Tortav2.webp",
+    "titulo": "Fotografía de Detalle — Repostería & Eventos",
+    "detalle": "Capturas de alta nitidez para marcas, pastelería y momentos especiales."
+  },
+  {
+    "imagen": "/assets/fachadav2.webp",
+    "titulo": "Locación Campestre — Parador Las Comidas de Pacho",
+    "detalle": "Fotografía exterior y entorno natural en la Vereda Tiquiza, vía Lourdes."
+  },
+  {
+    "imagen": "/assets/cartelv2.webp",
+    "titulo": "Experiencia Ciclística — Taller & Lavado de Bikes",
+    "detalle": "Contenido visual dirigido a la comunidad de ciclistas y rodadas."
   }
 ]

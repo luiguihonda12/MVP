@@ -95,16 +95,16 @@ export default function Hero({ onOpenReel }) {
           muted
           loop
           playsInline
-          poster="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80"
+          poster="/assets/Flayer1.webp"
         >
-          <source src="/assets/showreel-preview.mp4" type="video/mp4" />
+          <source src="/assets/VID_PARADERO_FYV.webm" type="video/webm" />
         </video>
 
         <div className="showreel-overlay">
           <button className="play-btn" aria-label="Reproducir Showreel" type="button">
             <span>&#9654;</span>
           </button>
-          <span className="showreel-texto">Ver Showreel MVP LAB (0:30)</span>
+          <span className="showreel-texto">Ver Reel Comercial MVP LAB</span>
         </div>
       </div>
     </section>

@@ -770,18 +770,37 @@ body {
   position: relative;
   aspect-ratio: 16 / 8;
   background-color: var(--color-superficie);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.carrusel-slide img {
+.carrusel-bg-blur {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.42);
+  transform: scale(1.08);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.carrusel-media-contain {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
 .carrusel-caption {
   position: absolute;
   inset: auto 0 0 0;
+  z-index: 2;
   padding: 2.5rem 1.8rem 1.5rem;
   background: linear-gradient(to top, rgba(11, 11, 13, 0.92), transparent);
 }
@@ -1347,6 +1366,17 @@ body {
   border-radius: 14px;
 }
 
+.lightbox-video-player {
+  max-height: 68vh;
+  max-width: 90vw;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  background-color: #000000;
+  outline: none;
+}
+
 .lightbox-imagen-hd {
   max-height: 68vh;
   max-width: 100%;
@@ -1623,6 +1653,18 @@ body {
   }
 }
 
+.comparador-bg-blur {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(24px) brightness(0.35);
+  transform: scale(1.08);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .comparador-capa {
   position: absolute;
   inset: 0;
@@ -1633,7 +1675,7 @@ body {
 .comparador-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -1649,7 +1691,6 @@ body {
 
 .capa-antes {
   z-index: 10;
-  border-right: 2px solid var(--color-acento);
 }
 
 .capa-despues {
