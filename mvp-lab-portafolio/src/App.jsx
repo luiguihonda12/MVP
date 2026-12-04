@@ -125,6 +125,15 @@ export default function App() {
     abrirLightbox(
       [
         {
+          id: 'showreel-streetwear',
+          categoriaNombre: 'Fashion Film · Streetwear',
+          titulo: 'Marca de Ropa Streetwear — Video Comercial',
+          descripcion:
+            'Pieza audiovisual en formato panorámico 16:9 para lanzamiento de colección urbana: dirección visual, ritmo y colorización.',
+          videoUrl: '/assets/Prevideov2.webm',
+          portada: '/assets/Carrusel-IGx5_01.webp',
+        },
+        {
           id: 'showreel-1',
           categoriaNombre: 'Reel Comercial I',
           titulo: 'Parador F&V — Producción Audiovisual',

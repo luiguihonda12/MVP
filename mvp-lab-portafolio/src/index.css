@@ -437,62 +437,66 @@ body {
   margin-top: 2rem;
 }
 
-/* FLIP CARD STYLES */
-.flip-card {
-  background-color: transparent;
-  perspective: 1000px;
-  cursor: pointer;
-  height: 330px;
-  outline: none;
-}
-
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-}
-
-/* Voltear al pasar el mouse o al hacer clic/tap */
-.flip-card:hover .flip-card-inner,
-.flip-card.flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-card-front,
-.flip-card-back {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  border-radius: 14px;
+/* TARJETAS DE SERVICIO CON INFORMACIÓN VISIBLE */
+.servicio-card {
+  background: linear-gradient(155deg, #17171C 0%, #101013 100%);
   border: 1px solid var(--color-borde);
-  padding: 1.8rem;
+  border-radius: 16px;
+  padding: 2rem 1.8rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 0.9rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.flip-card:hover .flip-card-front,
-.flip-card:hover .flip-card-back,
-.flip-card.flipped .flip-card-front,
-.flip-card.flipped .flip-card-back {
+.servicio-card:hover {
+  transform: translateY(-4px);
   border-color: var(--color-acento);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(104, 204, 3, 0.15);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(104, 204, 3, 0.14);
 }
 
-/* CARA FRONTAL */
-.flip-card-front {
-  background: linear-gradient(145deg, #17171C 0%, #101013 100%);
+.servicio-card-top {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.servicio-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  line-height: 1.25;
+}
+
+.servicio-desc {
+  color: var(--color-texto-suave);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.servicio-card .flip-card-detalles {
+  flex: 1;
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.servicio-cta-link {
+  margin-top: 0.5rem;
+  color: var(--color-acento);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  align-self: flex-start;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.servicio-cta-link:hover {
+  color: var(--color-acento-hover);
+  transform: translateX(3px);
 }
 
 .flip-card-icono {
@@ -1303,6 +1307,7 @@ body {
 }
 
 .lightbox-contador {
+  font-family: 'Space Mono', monospace;
   background-color: rgba(22, 22, 26, 0.85);
   border: 1px solid var(--color-borde);
   padding: 0.4rem 0.95rem;
@@ -1492,44 +1497,61 @@ body {
   line-height: 1.55;
 }
 
-.proceso-grid {
+.proceso-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
   position: relative;
 }
 
-.proceso-card {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: 16px;
-  padding: 2.2rem;
+@media (min-width: 901px) {
+  .proceso-timeline::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    right: 22%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(104, 204, 3, 0.65) 0%, rgba(104, 204, 3, 0.2) 100%);
+    z-index: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .proceso-timeline {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 1.25rem;
+    border-left: 1px dashed rgba(104, 204, 3, 0.35);
+  }
+}
+
+.proceso-step {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  position: relative;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding-top: 0;
 }
 
-.proceso-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-acento);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(104, 204, 3, 0.12);
-}
-
-.proceso-card-top {
+.proceso-step-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 0.9rem;
   margin-bottom: 1.2rem;
 }
 
 .proceso-numero {
-  font-size: 2.6rem;
-  font-weight: 800;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--color-acento);
-  line-height: 1;
-  letter-spacing: -1px;
+  letter-spacing: 1px;
+  background-color: #000000;
+  padding: 0.15rem 0.5rem;
 }
 
 .proceso-icono {
@@ -1537,18 +1559,20 @@ body {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: rgba(104, 204, 3, 0.08);
-  border: 1px solid rgba(104, 204, 3, 0.2);
+  background-color: #0F150C;
+  border: 1px solid rgba(104, 204, 3, 0.45);
   color: var(--color-acento);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(104, 204, 3, 0.15);
 }
 
-.proceso-card h3 {
-  font-size: 1.3rem;
+.proceso-step h3 {
+  font-size: 1.28rem;
   font-weight: 700;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.65rem;
   color: var(--color-texto);
 }
 

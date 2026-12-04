@@ -93,9 +93,9 @@ export default function Hero({ onOpenReel }) {
       >
         <LazyVideo
           className="showreel-media"
-          src="/assets/VID_PARADERO_FYV.webm"
+          src="/assets/Prevideov2.webm"
           type="video/webm"
-          poster="/assets/Flayer1.webp"
+          poster="/assets/Carrusel-IGx5_01.webp"
           preload="metadata"
         />
 

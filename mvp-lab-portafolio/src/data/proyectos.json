@@ -1,6 +1,23 @@
 [
   {
     "id": 1,
+    "titulo": "Carrusel Instagram x5 — Marca de Ropa Streetwear",
+    "categoria": "reels",
+    "categoriaNombre": "Contenido para Redes / Reels",
+    "portada": "/assets/Carrusel-IGx5_01.webp",
+    "aspectRatio": "vertical",
+    "videoUrl": "",
+    "galeria": [
+      "/assets/Carrusel-IGx5_01.webp",
+      "/assets/Carrusel-IGx5_02.webp",
+      "/assets/Carrusel-IGx5_03.webp",
+      "/assets/Carrusel-IGx5_04.webp",
+      "/assets/Carrusel-IGx5_05.webp"
+    ],
+    "descripcion": "Carrusel continuo de 5 piezas para Instagram: fotografía urbana nocturna, detalle textil, collage halftone y tipografía editorial para lanzamiento de prenda."
+  },
+  {
+    "id": 2,
     "titulo": "Reel Comercial — Parador F&V (Edición I)",
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
@@ -10,7 +27,7 @@
     "descripcion": "Video comercial en formato vertical 9:16 para Parador F&V destacando gastronomía, ambiente campestre, eventos y parada ciclística."
   },
   {
-    "id": 2,
+    "id": 3,
     "titulo": "Fotografía Gastronómica — Desayunos Tradicionales",
     "categoria": "producto",
     "categoriaNombre": "Producto",
@@ -20,7 +37,17 @@
     "descripcion": "Fotografía cenital limpia para menú digital y redes sociales: caldo de costilla, huevos, arepa y jugo natural con iluminación uniforme."
   },
   {
-    "id": 3,
+    "id": 4,
+    "titulo": "Detalle Textil — Buzo Oversize Streetwear",
+    "categoria": "producto",
+    "categoriaNombre": "Producto",
+    "portada": "/assets/Carrusel-IGx5_02.webp",
+    "aspectRatio": "vertical",
+    "videoUrl": "",
+    "descripcion": "Fotografía de detalle enfocada en costuras, caída de tela y diseño gráfico de apoyo para catálogo y e-commerce de moda urbana."
+  },
+  {
+    "id": 5,
     "titulo": "Cobertura de Evento — Recepción & Bautizo F&V",
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
@@ -30,7 +57,7 @@
     "descripcion": "Registro fotográfico de montaje, decoración temática con globos, mesas vestidas e iluminación para eventos sociales y familiares."
   },
   {
-    "id": 4,
+    "id": 6,
     "titulo": "Reel Promocional — Parador F&V (Edición II)",
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
@@ -40,7 +67,17 @@
     "descripcion": "Segunda pieza en formato vertical 9:16 diseñada para pauta en Instagram Reels y TikTok mostrando la experiencia en el parador."
   },
   {
-    "id": 5,
+    "id": 7,
+    "titulo": "Editorial Urbano — Lookbook Nocturno",
+    "categoria": "producto",
+    "categoriaNombre": "Producto",
+    "portada": "/assets/Carrusel-IGx5_05.webp",
+    "aspectRatio": "vertical",
+    "videoUrl": "",
+    "descripcion": "Retrato editorial con iluminación de alto contraste, tipografía en movimiento e intervención gráfica para campaña de lanzamiento."
+  },
+  {
+    "id": 8,
     "titulo": "Fotografía de Detalle — Torta & Mesa Dulce",
     "categoria": "producto",
     "categoriaNombre": "Producto",
@@ -50,7 +87,7 @@
     "descripcion": "Fotografía de producto y repostería para celebraciones especiales, resaltando texturas, flores naturales y detalles personalizados."
   },
   {
-    "id": 6,
+    "id": 9,
     "titulo": "Locación & Parador Campestre — Vereda Tiquiza",
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
@@ -60,7 +97,7 @@
     "descripcion": "Captura exterior de fachada, entorno montañoso y zonas abiertas del Parador Las Comidas de Pacho en Chía."
   },
   {
-    "id": 7,
+    "id": 10,
     "titulo": "Fotografía Comercial — Parador Ciclístico & Taller",
     "categoria": "producto",
     "categoriaNombre": "Producto",
@@ -70,17 +107,17 @@
     "descripcion": "Fotografía de señalización e identidad del taller y lavado de bicicletas para campañas enfocadas en ciclistas y rodadas."
   },
   {
-    "id": 8,
-    "titulo": "Flyer Publicitario — Parador Las Comidas de Pacho",
+    "id": 11,
+    "titulo": "Fashion Film — Marca de Ropa Streetwear",
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
-    "portada": "/assets/Flayer1.webp",
-    "aspectRatio": "vertical",
-    "videoUrl": "",
-    "descripcion": "Diseño publicitario y composición visual para difusión digital con fotografía gastronómica real y servicios para ciclistas."
+    "portada": "/assets/Carrusel-IGx5_01.webp",
+    "aspectRatio": "horizontal",
+    "videoUrl": "/assets/Prevideov2.webm",
+    "descripcion": "Video comercial panorámico 16:9 para marca de ropa urbana con edición rítmica, tomas nocturnas y colorización de alto contraste."
   },
   {
-    "id": 9,
+    "id": 12,
     "titulo": "Campaña Gráfica — F&V Eventos y Recepciones",
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",

@@ -54,6 +54,19 @@ export default function Portafolio({ onOpenLightbox }) {
     [conteoPorCategoria]
   );
 
+  const abrirProyecto = (proyecto, idx) => {
+    if (Array.isArray(proyecto.galeria) && proyecto.galeria.length > 0) {
+      const slides = proyecto.galeria.map((img, i) => ({
+        ...proyecto,
+        portada: img,
+        titulo: `${proyecto.titulo} (${i + 1}/${proyecto.galeria.length})`,
+      }));
+      onOpenLightbox(slides, 0);
+      return;
+    }
+    onOpenLightbox(proyectosFiltrados, idx);
+  };
+
   return (
     <section id="portafolio" className="seccion-portafolio">
       <div className="container">
@@ -87,13 +100,13 @@ export default function Portafolio({ onOpenLightbox }) {
             <div
               key={proyecto.id || idx}
               className={`masonry-item aspect-${proyecto.aspectRatio || 'horizontal'}`}
-              onClick={() => onOpenLightbox(proyectosFiltrados, idx)}
+              onClick={() => abrirProyecto(proyecto, idx)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onOpenLightbox(proyectosFiltrados, idx);
+                  abrirProyecto(proyecto, idx);
                 }
               }}
               aria-label={`Ver proyecto: ${proyecto.titulo}`}
@@ -114,12 +127,16 @@ export default function Portafolio({ onOpenLightbox }) {
                   />
                 )}
 
-                {/* Badge flotante de Video en miniatura */}
-                {proyecto.videoUrl && (
+                {/* Badge flotante de Video o Carrusel en miniatura */}
+                {proyecto.videoUrl ? (
                   <span className="indicador-video">
                     <span>&#9654;</span> Video
                   </span>
-                )}
+                ) : Array.isArray(proyecto.galeria) && proyecto.galeria.length > 1 ? (
+                  <span className="indicador-video">
+                    Carrusel x{proyecto.galeria.length}
+                  </span>
+                ) : null}
 
                 {/* Capa interactiva de hover */}
                 <div className="masonry-overlay">
@@ -136,7 +153,12 @@ export default function Portafolio({ onOpenLightbox }) {
                     <h3>{proyecto.titulo}</h3>
                     <p>{proyecto.descripcion}</p>
                     <span className="btn-ver-lightbox">
-                      {proyecto.videoUrl ? 'Reproducir video' : 'Ver pantalla completa'} &rarr;
+                      {proyecto.videoUrl
+                        ? 'Reproducir video'
+                        : Array.isArray(proyecto.galeria) && proyecto.galeria.length > 1
+                          ? `Ver carrusel (${proyecto.galeria.length} fotos)`
+                          : 'Ver pantalla completa'}{' '}
+                      &rarr;
                     </span>
                   </div>
                 </div>

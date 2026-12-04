@@ -1,5 +1,36 @@
 [
   {
+    "imagen": "/assets/Carrusel-IGx5_01.webp",
+    "video": "/assets/Prevideov2.webm",
+    "titulo": "Fashion Film — Marca de Ropa Streetwear",
+    "detalle": "Video comercial panorámico para lanzamiento de colección y pauta digital."
+  },
+  {
+    "imagen": "/assets/Carrusel-IGx5_01.webp",
+    "titulo": "Carrusel Streetwear — Lookbook Urbano (1/5)",
+    "detalle": "Dirección de arte, fotografía nocturna con flash y gráfica editorial para marca de ropa."
+  },
+  {
+    "imagen": "/assets/Carrusel-IGx5_02.webp",
+    "titulo": "Carrusel Streetwear — Detalle Textil (2/5)",
+    "detalle": "Enfoque en costuras, textura de prenda y collage halftone para redes sociales."
+  },
+  {
+    "imagen": "/assets/Carrusel-IGx5_03.webp",
+    "titulo": "Carrusel Streetwear — Composición Continua (3/5)",
+    "detalle": "Secuencia visual fluida diseñada para retener atención en Instagram."
+  },
+  {
+    "imagen": "/assets/Carrusel-IGx5_04.webp",
+    "titulo": "Carrusel Streetwear — Fit & Silueta Oversize (4/5)",
+    "detalle": "Fotografía de producto en locación urbana con retoque de alto contraste."
+  },
+  {
+    "imagen": "/assets/Carrusel-IGx5_05.webp",
+    "titulo": "Carrusel Streetwear — Cierre de Campaña (5/5)",
+    "detalle": "Tipografía en movimiento y arte gráfico integrado para lanzamiento de colección."
+  },
+  {
     "imagen": "/assets/Flayer1.webp",
     "video": "/assets/VID_PARADERO_FYV.webm",
     "titulo": "Reel Comercial — Parador F&V (Edición I)",
@@ -25,15 +56,5 @@
     "imagen": "/assets/Tortav2.webp",
     "titulo": "Fotografía de Detalle — Repostería & Eventos",
     "detalle": "Capturas de alta nitidez para marcas, pastelería y momentos especiales."
-  },
-  {
-    "imagen": "/assets/fachadav2.webp",
-    "titulo": "Locación Campestre — Parador Las Comidas de Pacho",
-    "detalle": "Fotografía exterior y entorno natural en la Vereda Tiquiza, vía Lourdes."
-  },
-  {
-    "imagen": "/assets/cartelv2.webp",
-    "titulo": "Experiencia Ciclística — Taller & Lavado de Bikes",
-    "detalle": "Contenido visual dirigido a la comunidad de ciclistas y rodadas."
   }
 ]

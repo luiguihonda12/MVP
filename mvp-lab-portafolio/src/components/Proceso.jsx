@@ -4,7 +4,7 @@ export default function Proceso() {
   const pasos = [
     {
       numero: '01',
-      icono: <BulbIcon size={24} />,
+      icono: <BulbIcon size={22} />,
       titulo: 'Nos cuentas tu idea',
       descripcion:
         'Hablamos por WhatsApp o videollamada. Definimos tus objetivos, el público de tu marca y el estilo visual que necesitas sin rodeos ni cotizaciones lentas.',
@@ -12,7 +12,7 @@ export default function Proceso() {
     },
     {
       numero: '02',
-      icono: <FilmIcon size={24} />,
+      icono: <FilmIcon size={22} />,
       titulo: 'Producimos y editamos',
       descripcion:
         'Nos encargamos de todo el rodaje, iluminación cinematográfica, dirección en locación, edición dinámica, colorización y diseño sonoro profesional.',
@@ -20,7 +20,7 @@ export default function Proceso() {
     },
     {
       numero: '03',
-      icono: <RocketIcon size={24} />,
+      icono: <RocketIcon size={22} />,
       titulo: 'Recibes material listo para vender',
       descripcion:
         'Te entregamos las piezas en alta definición optimizadas para Reels, TikTok, Web o Pauta publicitaria, diseñadas para captar clientes y generar conversión.',
@@ -39,12 +39,12 @@ export default function Proceso() {
           </p>
         </div>
 
-        <div className="proceso-grid">
-          {pasos.map((paso, index) => (
-            <div key={paso.numero} className="proceso-card">
-              <div className="proceso-card-top">
-                <span className="proceso-numero">{paso.numero}</span>
+        <ol className="proceso-timeline">
+          {pasos.map((paso) => (
+            <li key={paso.numero} className="proceso-step">
+              <div className="proceso-step-head">
                 <span className="proceso-icono">{paso.icono}</span>
+                <span className="proceso-numero">{paso.numero}</span>
               </div>
 
               <h3>{paso.titulo}</h3>
@@ -54,15 +54,9 @@ export default function Proceso() {
                 <span className="proceso-check">✔</span>
                 <span>{paso.beneficio}</span>
               </div>
-
-              {index < pasos.length - 1 && (
-                <div className="proceso-conector-flecha" aria-hidden="true">
-                  ➔
-                </div>
-              )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
         {/* BANNER CTA INFERIOR */}
         <div className="proceso-cta-banner">
