@@ -13,12 +13,22 @@ import Precios from './components/Precios';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
+import CookieBanner from './components/CookieBanner';
 
 const FaultyTerminal = lazy(() => import('./components/FaultyTerminal'));
 const Lightbox = lazy(() => import('./components/Lightbox'));
 const NotFound = lazy(() => import('./components/NotFound'));
+const LegalModal = lazy(() => import('./components/LegalModal'));
 
 export default function App() {
+  const [legalSeccion, setLegalSeccion] = useState(null); // 'privacidad' | 'terminos' | null
+  const [mostrarCookies, setMostrarCookies] = useState(() => {
+    try {
+      return !localStorage.getItem('mvp_cookie_consent');
+    } catch {
+      return true;
+    }
+  });
   const [cargando, setCargando] = useState(() => {
     try {
       const yaMostrado = sessionStorage.getItem('mvp_preloader_shown') === '1';
@@ -165,6 +175,24 @@ export default function App() {
     setCargando(false);
   };
 
+  const aceptarCookies = () => {
+    try {
+      localStorage.setItem('mvp_cookie_consent', 'accepted');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+    setMostrarCookies(false);
+  };
+
+  const rechazarCookies = () => {
+    try {
+      localStorage.setItem('mvp_cookie_consent', 'essential');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+    setMostrarCookies(false);
+  };
+
   // Si estamos en la ruta 404, mostrar la vista NotFound inspirada en Dondre Green
   if (is404) {
     return (
@@ -211,9 +239,25 @@ export default function App() {
         <Servicios />
         <Proceso />
         <Precios />
-        <Contacto />
+        <Contacto onOpenLegal={setLegalSeccion} />
       </main>
-      <Footer />
+      <Footer
+        onOpenLegal={setLegalSeccion}
+        onOpenCookies={() => setMostrarCookies(true)}
+      />
+      <CookieBanner
+        visible={!cargando && mostrarCookies}
+        onAceptar={aceptarCookies}
+        onRechazar={rechazarCookies}
+        onAbrirPrivacidad={() => setLegalSeccion('privacidad')}
+      />
+      <Suspense fallback={null}>
+        <LegalModal
+          seccionActiva={legalSeccion}
+          onCambiarSeccion={setLegalSeccion}
+          onClose={() => setLegalSeccion(null)}
+        />
+      </Suspense>
       <Suspense fallback={null}>
         <Lightbox
           isOpen={lightboxState.isOpen}

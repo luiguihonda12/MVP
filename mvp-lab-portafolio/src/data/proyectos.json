@@ -5,6 +5,7 @@
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
     "portada": "/assets/Carrusel-IGx5_01.webp",
+    "alt": "Modelo con buzo negro oversize streetwear sentado de noche en el primer slide del carrusel de Instagram",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "galeria": [
@@ -22,6 +23,7 @@
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
     "portada": "/assets/Flayer1.webp",
+    "alt": "Portada del reel comercial de Parador F&V con desayunos, parrilla y servicios para ciclistas",
     "aspectRatio": "vertical",
     "videoUrl": "/assets/VID_PARADERO_FYV.webm",
     "descripcion": "Video comercial en formato vertical 9:16 para Parador F&V destacando gastronomía, ambiente campestre, eventos y parada ciclística."
@@ -32,6 +34,7 @@
     "categoria": "producto",
     "categoriaNombre": "Producto",
     "portada": "/assets/desayunov2.webp",
+    "alt": "Vista cenital de desayunos con caldo de costilla, huevos revueltos, arepas doradas y jugo de naranja",
     "aspectRatio": "cuadrado",
     "videoUrl": "",
     "descripcion": "Fotografía cenital limpia para menú digital y redes sociales: caldo de costilla, huevos, arepa y jugo natural con iluminación uniforme."
@@ -42,6 +45,7 @@
     "categoria": "producto",
     "categoriaNombre": "Producto",
     "portada": "/assets/Carrusel-IGx5_02.webp",
+    "alt": "Acercamiento a las mangas y costuras en relieve de un buzo negro oversize con textura de algodón",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Fotografía de detalle enfocada en costuras, caída de tela y diseño gráfico de apoyo para catálogo y e-commerce de moda urbana."
@@ -52,6 +56,7 @@
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
     "portada": "/assets/fiestav2.webp",
+    "alt": "Decoración de evento social con sillas blancas, manteles rosados y arco de globos dorados y blancos",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Registro fotográfico de montaje, decoración temática con globos, mesas vestidas e iluminación para eventos sociales y familiares."
@@ -62,6 +67,7 @@
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
     "portada": "/assets/fachadav2.webp",
+    "alt": "Vista exterior del Parador Las Comidas de Pacho en zona campestre rodeada de montañas",
     "aspectRatio": "vertical",
     "videoUrl": "/assets/Video_parador_fv.webm",
     "descripcion": "Segunda pieza en formato vertical 9:16 diseñada para pauta en Instagram Reels y TikTok mostrando la experiencia en el parador."
@@ -72,6 +78,7 @@
     "categoria": "producto",
     "categoriaNombre": "Producto",
     "portada": "/assets/Carrusel-IGx5_05.webp",
+    "alt": "Retrato editorial nocturno de modelo con buzo negro boxy, jeans grises y tipografía difuminada de fondo",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Retrato editorial con iluminación de alto contraste, tipografía en movimiento e intervención gráfica para campaña de lanzamiento."
@@ -82,6 +89,7 @@
     "categoria": "producto",
     "categoriaNombre": "Producto",
     "portada": "/assets/Tortav2.webp",
+    "alt": "Torta blanca de bautizo decorada con rosas frescas, cinta rosada y figura de ángel en mesa dulce",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Fotografía de producto y repostería para celebraciones especiales, resaltando texturas, flores naturales y detalles personalizados."
@@ -92,6 +100,7 @@
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
     "portada": "/assets/fachadav2.webp",
+    "alt": "Valla y fachada amarilla del Parador Las Comidas de Pacho frente a las montañas de Vereda Tiquiza",
     "aspectRatio": "cuadrado",
     "videoUrl": "",
     "descripcion": "Captura exterior de fachada, entorno montañoso y zonas abiertas del Parador Las Comidas de Pacho en Chía."
@@ -102,6 +111,7 @@
     "categoria": "producto",
     "categoriaNombre": "Producto",
     "portada": "/assets/cartelv2.webp",
+    "alt": "Señalización colorida en madera del taller de bicicletas, lavado de bikes, rodadas y mecánica básica",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Fotografía de señalización e identidad del taller y lavado de bicicletas para campañas enfocadas en ciclistas y rodadas."
@@ -112,6 +122,7 @@
     "categoria": "reels",
     "categoriaNombre": "Contenido para Redes / Reels",
     "portada": "/assets/Carrusel-IGx5_01.webp",
+    "alt": "Portada del fashion film panorámico de ropa streetwear con fotografía nocturna de campaña",
     "aspectRatio": "horizontal",
     "videoUrl": "/assets/Prevideov2.webm",
     "descripcion": "Video comercial panorámico 16:9 para marca de ropa urbana con edición rítmica, tomas nocturnas y colorización de alto contraste."
@@ -122,6 +133,7 @@
     "categoria": "eventos",
     "categoriaNombre": "Eventos y Fiestas",
     "portada": "/assets/flayer2.webp",
+    "alt": "Flyer promocional oscuro de F&V Eventos con fotografías de platos, desayunos, torta de bautizo y datos de reserva",
     "aspectRatio": "vertical",
     "videoUrl": "",
     "descripcion": "Pieza gráfica promocional para reservas de eventos sociales, bautizos, desayunos y recepciones en Vereda Tiquiza."

@@ -121,7 +121,7 @@ export default function Portafolio({ onOpenLightbox }) {
                 ) : (
                   <img
                     src={proyecto.portada}
-                    alt={proyecto.titulo}
+                    alt={proyecto.alt || proyecto.titulo}
                     loading="lazy"
                     className="masonry-imagen"
                   />

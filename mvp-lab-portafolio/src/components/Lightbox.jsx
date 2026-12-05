@@ -116,7 +116,7 @@ export default function Lightbox({ isOpen, proyectos, currentIndex, onClose, onN
           ) : (
             <img
               src={proyectoActual.portada}
-              alt={proyectoActual.titulo}
+              alt={proyectoActual.alt || proyectoActual.titulo}
               className="lightbox-imagen-hd"
             />
           )}

@@ -95,7 +95,7 @@ export default function Carrusel() {
                 ) : (
                   <img
                     src={slide.imagen}
-                    alt={slide.titulo}
+                    alt={slide.alt || slide.titulo}
                     loading="lazy"
                     className="carrusel-media-contain"
                   />

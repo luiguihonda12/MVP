@@ -2,7 +2,7 @@ import { useState } from 'react';
 import SpecularButton from './SpecularButton';
 import { MapPinIcon, InstagramIcon, ClockIcon } from './Icons';
 
-export default function Contacto() {
+export default function Contacto({ onOpenLegal }) {
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
@@ -202,6 +202,26 @@ export default function Contacto() {
                 <button type="submit" className="btn-primario btn-submit">
                   Enviar por WhatsApp
                 </button>
+
+                <p className="form-legal-nota">
+                  Al enviar aceptas nuestra{' '}
+                  <button
+                    type="button"
+                    className="form-legal-link"
+                    onClick={() => onOpenLegal?.('privacidad')}
+                  >
+                    Política de Privacidad
+                  </button>{' '}
+                  y{' '}
+                  <button
+                    type="button"
+                    className="form-legal-link"
+                    onClick={() => onOpenLegal?.('terminos')}
+                  >
+                    Términos y Condiciones
+                  </button>
+                  .
+                </p>
               </form>
             )}
           </div>

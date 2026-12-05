@@ -2,58 +2,69 @@
   {
     "imagen": "/assets/Carrusel-IGx5_01.webp",
     "video": "/assets/Prevideov2.webm",
+    "alt": "Fotograma principal del fashion film urbano de marca de ropa streetwear con buzo negro oversize",
     "titulo": "Fashion Film — Marca de Ropa Streetwear",
     "detalle": "Video comercial panorámico para lanzamiento de colección y pauta digital."
   },
   {
     "imagen": "/assets/Carrusel-IGx5_01.webp",
+    "alt": "Modelo sentado en banca de madera por la noche vistiendo buzo negro oversize streetwear y jeans grises",
     "titulo": "Carrusel Streetwear — Lookbook Urbano (1/5)",
     "detalle": "Dirección de arte, fotografía nocturna con flash y gráfica editorial para marca de ropa."
   },
   {
     "imagen": "/assets/Carrusel-IGx5_02.webp",
+    "alt": "Primer plano de las mangas y costuras de un buzo negro oversize streetwear con collage halftone",
     "titulo": "Carrusel Streetwear — Detalle Textil (2/5)",
     "detalle": "Enfoque en costuras, textura de prenda y collage halftone para redes sociales."
   },
   {
     "imagen": "/assets/Carrusel-IGx5_03.webp",
+    "alt": "Retrato nocturno en plano medio de modelo con buzo negro y jeans anchos en entorno urbano iluminado",
     "titulo": "Carrusel Streetwear — Composición Continua (3/5)",
     "detalle": "Secuencia visual fluida diseñada para retener atención en Instagram."
   },
   {
     "imagen": "/assets/Carrusel-IGx5_04.webp",
+    "alt": "Detalle frontal del calce y silueta boxy de buzo negro streetwear con intervención gráfica",
     "titulo": "Carrusel Streetwear — Fit & Silueta Oversize (4/5)",
     "detalle": "Fotografía de producto en locación urbana con retoque de alto contraste."
   },
   {
     "imagen": "/assets/Carrusel-IGx5_05.webp",
+    "alt": "Modelo sentado con buzo negro oversize frente a tipografía blanca difuminada y gráficas en madera",
     "titulo": "Carrusel Streetwear — Cierre de Campaña (5/5)",
     "detalle": "Tipografía en movimiento y arte gráfico integrado para lanzamiento de colección."
   },
   {
     "imagen": "/assets/Flayer1.webp",
     "video": "/assets/VID_PARADERO_FYV.webm",
+    "alt": "Flyer promocional de Parador Las Comidas de Pacho F&V con platos típicos y taller de bicicletas",
     "titulo": "Reel Comercial — Parador F&V (Edición I)",
     "detalle": "Producción audiovisual dinámica para gastronomía, eventos y parada ciclística."
   },
   {
     "imagen": "/assets/fachadav2.webp",
     "video": "/assets/Video_parador_fv.webm",
+    "alt": "Fachada exterior del Parador Las Comidas de Pacho frente a montañas verdes en Vereda Tiquiza",
     "titulo": "Reel Promocional — Parador F&V (Edición II)",
     "detalle": "Cobertura vertical para redes sociales destacando ambiente, platos y servicio."
   },
   {
     "imagen": "/assets/desayunov2.webp",
+    "alt": "Fotografía cenital de dos desayunos tradicionales con caldo de costilla, huevos, arepa y jugo de naranja",
     "titulo": "Fotografía Gastronómica — Desayunos F&V",
     "detalle": "Composición cenital limpia con iluminación uniforme para carta digital."
   },
   {
     "imagen": "/assets/fiestav2.webp",
+    "alt": "Salón cubierto decorado con mesas blancas, manteles rosados y arco de globos para bautizo en F&V Eventos",
     "titulo": "Eventos y Recepciones — Montaje Social",
     "detalle": "Cobertura de decoración, ambientación y espacios para celebraciones."
   },
   {
     "imagen": "/assets/Tortav2.webp",
+    "alt": "Torta blanca de bautizo decorada con rosas naturales, figura de ángel y letrero dorado Mi Bautizo Antonella",
     "titulo": "Fotografía de Detalle — Repostería & Eventos",
     "detalle": "Capturas de alta nitidez para marcas, pastelería y momentos especiales."
   }
